@@ -1,0 +1,6 @@
+node_modules
+dist
+.netlify
+referencia_redesign/
+.DS_Store
+*.local

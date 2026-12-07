@@ -1,0 +1,554 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ArtDente: tokens da marca.
+   Verde imperial (logo) domina, dourado só como acento, verde letreiro (o verde vivo da fachada)
+   para estados positivos como "aberto agora". Papel levemente esverdeado, nunca o bege padrão. */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --portal: 14px;
+}
+
+@layer base {
+  html {
+    font-family: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
+    color: #17201b;
+    background-color: #f5f6f1;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    scroll-padding-top: 84px;
+  }
+
+  body {
+    background-color: #f5f6f1;
+    color: #17201b;
+  }
+
+  /* Young Serif tem um peso só: impede o navegador de "engordar" a letra nas outras páginas */
+  .font-serif {
+    font-synthesis: none;
+    font-weight: 400 !important;
+    letter-spacing: 0;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid #c5a059;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Assinatura: a marquise verde da fachada. Faixa grossa no topo da foto,
+   com espessura e a sombra que ela joga na parede.
+   ------------------------------------------------------------------------- */
+.marquise::before,
+.marquise-lateral::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  transition: transform 1100ms var(--ease-out);
+}
+
+.marquise::before {
+  inset: 0 0 auto 0;
+  height: 16px;
+  background: linear-gradient(180deg, #2a6b47 0%, #1f5a3b 45%, #143826 100%);
+  box-shadow: 0 10px 18px -6px rgba(5, 17, 11, 0.5);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.marquise-lateral::after {
+  inset: 0 auto 0 0;
+  width: 16px;
+  background: linear-gradient(90deg, #2a6b47 0%, #1f5a3b 45%, #143826 100%);
+  box-shadow: 10px 0 18px -6px rgba(5, 17, 11, 0.45);
+  transform-origin: top;
+  transform: scaleY(0);
+  transition-delay: 250ms;
+}
+
+.is-shown.marquise::before,
+.rise.is-shown .marquise::before,
+.rise.is-shown .marquise-lateral::after {
+  transform: none;
+}
+
+/* Foto respirando devagar, uma vez (nada de loop) */
+.kenburns {
+  transform: scale(1.08);
+  transition: transform 9s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+
+.rise.is-shown .kenburns {
+  transform: scale(1);
+}
+
+/* No celular cada bloco revela sozinho: atraso curto para não parecer lento */
+@media (max-width: 767px) {
+  .rise {
+    transition-delay: min(var(--d, 0ms), 180ms);
+  }
+}
+
+/* Animações que esperam o bloco aparecer na tela */
+.rise:not(.is-shown) .swap,
+.rise:not(.is-shown) .illu-draw,
+.rise:not(.is-shown) .illu-pop {
+  animation-play-state: paused;
+}
+
+/* Ponto de luz na ponta do caminho do celular */
+.trilha-ponta {
+  filter: drop-shadow(0 0 6px rgba(241, 227, 190, 0.9));
+  transition: opacity 300ms ease;
+}
+
+.trilha-no > span {
+  transition:
+    transform 400ms var(--ease-out),
+    background-color 300ms ease;
+  transform: scale(0.4);
+}
+
+.trilha-no.lit > span {
+  transform: scale(1);
+}
+
+.trilha-no.lit {
+  box-shadow: 0 0 0 6px rgba(197, 160, 89, 0.18);
+}
+
+/* Troca de aba: o conteúdo novo entra, o desenho se faz no traço */
+.swap {
+  animation: swapIn 420ms var(--ease-out) both;
+}
+
+@keyframes swapIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.illu-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: illuDraw 1100ms var(--ease-out) 120ms forwards;
+}
+
+@keyframes illuDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.illu-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: illuPop 420ms cubic-bezier(0.34, 1.4, 0.64, 1) both;
+}
+
+@keyframes illuPop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+/* Tecido do jaleco: sarja branca bem leve */
+.jaleco {
+  background:
+    repeating-linear-gradient(45deg, rgba(20, 56, 38, 0.018) 0 2px, transparent 2px 5px),
+    linear-gradient(180deg, #ffffff, #f7f8f5);
+}
+
+/* Linha de bordado: relevo de fio sobre o tecido */
+.bordado {
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9),
+    0 -0.5px 0 rgba(5, 17, 11, 0.25);
+}
+
+/* Faixas da régua de horário enchem da esquerda para a direita */
+.regua-seg {
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 900ms var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+
+.rise.is-shown .regua-seg {
+  transform: none;
+}
+
+/* Odontograma: brilho dourado que percorre a arcada, um dente por vez */
+.odonto-dente {
+  animation:
+    illuDraw 1100ms var(--ease-out) forwards,
+    odontoBrilho 9.6s ease-in-out infinite;
+}
+
+@keyframes odontoBrilho {
+  0%,
+  12%,
+  100% {
+    fill: transparent;
+  }
+  5% {
+    fill: rgba(197, 160, 89, 0.45);
+  }
+}
+
+/* Linha de varredura do raio-X */
+.illu-scan {
+  animation: illuScan 2.4s ease-in-out 600ms infinite alternate;
+}
+
+@keyframes illuScan {
+  from {
+    transform: translateY(-26px);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+/* Lista da equipe: o filete de cima se desenha da esquerda para a direita */
+.linha-tec::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(197, 160, 89, 0.7), rgba(245, 246, 241, 0.15));
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 1100ms var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+
+.linha-tec.is-shown::before {
+  transform: none;
+}
+
+/* Cada dentista entra deslizando, com a golinha aparecendo logo depois */
+.equipe-linha {
+  transform: translateX(22px);
+}
+
+.equipe-linha .golinha {
+  transform: scale(0.6);
+  opacity: 0;
+  transition:
+    transform 700ms cubic-bezier(0.34, 1.4, 0.64, 1),
+    opacity 400ms ease,
+    box-shadow 300ms ease;
+  transition-delay: calc(var(--d, 0ms) + 250ms), calc(var(--d, 0ms) + 250ms), 0ms;
+}
+
+.equipe-linha.is-shown .golinha {
+  transform: none;
+  opacity: 1;
+}
+
+/* Equipe: o bordado aparece da esquerda para a direita, como se estivesse sendo costurado */
+.bordado-entra {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1400ms cubic-bezier(0.65, 0, 0.35, 1) 450ms;
+}
+
+.rise.is-shown .bordado-entra {
+  clip-path: inset(0 0 0 0);
+}
+
+/* e a caneta desce para o bolso */
+.caneta {
+  transform: translateY(-34px);
+  opacity: 0;
+  transition:
+    transform 900ms cubic-bezier(0.34, 1.3, 0.64, 1) 900ms,
+    opacity 400ms ease 900ms;
+}
+
+.rise.is-shown .caneta {
+  transform: none;
+  opacity: 1;
+}
+
+/* Cartão de visita que vira */
+.cartao {
+  transform-style: preserve-3d;
+  transition: transform 900ms cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+
+.cartao.virado {
+  transform: rotateY(180deg);
+}
+
+.cartao-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.cartao-verso {
+  transform: rotateY(180deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cartao-cena:hover .cartao:not(.virado) {
+    transform: rotateY(-8deg) rotateX(4deg);
+  }
+}
+
+/* Brilho de folha dourada que passa pela frente do cartão */
+.folha {
+  background: linear-gradient(115deg, transparent 35%, rgba(217, 194, 143, 0.28) 48%, transparent 60%);
+  background-size: 250% 100%;
+  animation: folha 6s ease-in-out 1s infinite;
+}
+
+@keyframes folha {
+  0%,
+  55% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+/* Balão da mensagem entra como recém-enviado */
+.rise .balao {
+  transform: translateY(10px) scale(0.96);
+  transform-origin: bottom right;
+  opacity: 0;
+  transition:
+    transform 600ms cubic-bezier(0.34, 1.4, 0.64, 1) 450ms,
+    opacity 300ms ease 450ms;
+}
+
+.rise.is-shown .balao {
+  transform: none;
+  opacity: 1;
+}
+
+.conversa {
+  background-image: radial-gradient(rgba(20, 56, 38, 0.06) 1px, transparent 1.2px);
+  background-size: 14px 14px;
+}
+
+/* Localizador do celular: ondas que saem do pino */
+.onda {
+  animation: onda 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+
+@keyframes onda {
+  from {
+    transform: scale(0.45);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+/* Mapa com o tom da marca */
+.mapa-marca {
+  filter: grayscale(0.85) sepia(0.25) hue-rotate(70deg) saturate(1.3) contrast(0.95);
+}
+
+/* Letreiro em relevo, como as letras da fachada */
+.letreiro {
+  letter-spacing: -0.01em;
+  text-shadow:
+    1px 1px 0 rgba(5, 17, 11, 0.25),
+    2px 2px 0 rgba(5, 17, 11, 0.18),
+    3px 4px 6px rgba(5, 17, 11, 0.22);
+}
+
+.reboco {
+  background-image:
+    radial-gradient(rgba(23, 32, 27, 0.035) 1px, transparent 1.3px),
+    radial-gradient(rgba(255, 255, 255, 0.4) 1px, transparent 1.5px),
+    linear-gradient(180deg, rgba(5, 17, 11, 0.12), transparent 14%);
+  background-size: 11px 11px, 15px 15px, 100% 100%;
+  background-position: 0 0, 6px 8px, 0 0;
+}
+
+/* Reflexo que passa no vidro da porta de tempos em tempos */
+.reflexo {
+  animation: reflexo 7s ease-in-out 1.5s infinite;
+}
+
+@keyframes reflexo {
+  0%,
+  70% {
+    transform: translateX(0) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(560%) skewX(-18deg);
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Revelação ao rolar: só em alguns blocos, nunca em tudo
+   ------------------------------------------------------------------------- */
+.rise {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 700ms var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+
+.rise.is-shown {
+  opacity: 1;
+  transform: none;
+}
+
+/* Fita dourada da logo, desenhada uma vez */
+.ribbon-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 2200ms var(--ease-out);
+  transition-delay: var(--d, 200ms);
+}
+
+.is-shown .ribbon-draw {
+  stroke-dashoffset: 0;
+}
+
+/* Abrir e fechar sem medir altura */
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fold > div {
+  overflow: hidden;
+  min-height: 0;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 380ms ease,
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fold[data-open='true'] > div {
+  opacity: 1;
+  transform: none;
+  transition-delay: 80ms;
+}
+
+.fold[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+
+/* Botão principal: resposta ao toque */
+.press {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 200ms ease;
+}
+
+.press:active {
+  transform: scale(0.97);
+}
+
+/* Toque macio: no celular, tudo que é tocável afunda um pouco e volta devagar */
+@media (pointer: coarse) {
+  a,
+  button,
+  [role='tab'] {
+    transition-property: transform, background-color, color, box-shadow, opacity;
+    transition-duration: 380ms;
+    transition-timing-function: cubic-bezier(0.34, 1.32, 0.64, 1);
+  }
+
+  a:active,
+  button:active,
+  [role='tab']:active {
+    transform: scale(0.975);
+    transition-duration: 120ms;
+    transition-timing-function: var(--ease-out);
+  }
+
+  .press:active {
+    transform: scale(0.96);
+  }
+}
+
+/* Linha picotada do cartão de consulta */
+.perforado {
+  background-image: radial-gradient(circle, #f5f6f1 4px, transparent 4.5px);
+  background-size: 14px 14px;
+  background-position: center;
+  background-repeat: repeat-y;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .rise {
+    opacity: 1;
+    transform: none;
+  }
+
+  .ribbon-draw,
+  .illu-draw {
+    stroke-dashoffset: 0;
+  }
+
+  .caneta,
+  .rise .balao {
+    opacity: 1;
+    transform: none;
+  }
+
+  .bordado-entra {
+    clip-path: none;
+  }
+
+  .kenburns,
+  .regua-seg,
+  .caneta,
+  .equipe-linha .golinha,
+  .marquise::before,
+  .marquise-lateral::after {
+    transform: none;
+  }
+}
