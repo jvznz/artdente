@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, Clock, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { CLINIC, buildWhatsAppUrl } from '../data/clinicData';
+import { track } from '../lib/tracking';
 
 const DEFAULT_MESSAGE = 'Olá! Gostaria de agendar uma consulta na ArtDente.';
 
@@ -28,7 +29,11 @@ export function SchedulePage() {
 
     if (countdown <= 0) {
       setRedirected(true);
-      window.location.href = whatsappUrl;
+      track('whatsapp_redirect', { click_location: 'agendamento', page_path: '/agendamento', topic: topic || undefined });
+      // dá um instante para o GTM enviar o evento antes de sair da página
+      window.setTimeout(() => {
+        window.location.href = whatsappUrl;
+      }, 150);
       return;
     }
 
