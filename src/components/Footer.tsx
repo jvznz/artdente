@@ -78,13 +78,21 @@ export function Footer() {
           <span>
             © {year} ArtDente Clínica Odontológica. Atendimento com hora marcada no Guamá, Belém (PA).
           </span>
-          <button
-            type="button"
-            onClick={() => window.dispatchEvent(new Event('artdente-open-consent'))}
-            className="self-start py-2 font-semibold text-imperial-800 underline decoration-gold-500/60 underline-offset-4 hover:text-gold-700 sm:self-auto"
-          >
-            Preferências de cookies
-          </button>
+          <span className="flex flex-wrap gap-x-5 gap-y-1 self-start sm:self-auto">
+            <Link
+              to="/politica-de-privacidade"
+              className="py-2 font-semibold text-imperial-800 underline decoration-gold-500/60 underline-offset-4 hover:text-gold-700"
+            >
+              Política de Privacidade
+            </Link>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event('artdente-open-consent'))}
+              className="py-2 font-semibold text-imperial-800 underline decoration-gold-500/60 underline-offset-4 hover:text-gold-700"
+            >
+              Preferências de cookies
+            </button>
+          </span>
         </div>
       </div>
     </footer>

@@ -52,4 +52,8 @@
     <loc>https://artdente.com.br/contato</loc>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://artdente.com.br/politica-de-privacidade</loc>
+    <priority>0.3</priority>
+  </url>
 </urlset>

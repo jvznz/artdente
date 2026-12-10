@@ -6,6 +6,7 @@ import { TreatmentDetailPage } from './pages/TreatmentDetailPage';
 import { TeamPage } from './pages/TeamPage';
 import { ContactPage } from './pages/ContactPage';
 import { SchedulePage } from './pages/SchedulePage';
+import { PrivacyPage } from './pages/PrivacyPage';
 
 export function App() {
   return (
@@ -18,6 +19,7 @@ export function App() {
           <Route path="/equipe" element={<TeamPage />} />
           <Route path="/contato" element={<ContactPage />} />
           <Route path="/agendamento" element={<SchedulePage />} />
+          <Route path="/politica-de-privacidade" element={<PrivacyPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

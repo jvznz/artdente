@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { getConsent, setConsent } from '../lib/tracking';
 
 /**
@@ -51,7 +52,10 @@ export function CookieBanner() {
           <p id="cookie-desc" className="mt-2 text-[14px] leading-relaxed text-alabaster/80">
             Usamos cookies para entender quantas pessoas visitam o site e medir se nossos anúncios
             funcionam. Eles ficam desligados até você escolher. Dá para mudar de ideia a qualquer
-            momento pelo rodapé do site.
+            momento pelo rodapé do site.{' '}
+            <Link to="/politica-de-privacidade" className="font-semibold text-gold-300 underline underline-offset-4">
+              Política de Privacidade
+            </Link>
           </p>
         </div>
         <div className="mt-4 grid grid-cols-2 gap-2.5 sm:mt-0 sm:w-[280px] sm:shrink-0">
