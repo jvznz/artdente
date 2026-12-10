@@ -74,8 +74,17 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-9 border-t border-imperial-900/10 pt-5 text-xs text-charcoal/55">
-          © {year} ArtDente Clínica Odontológica. Atendimento com hora marcada no Guamá, Belém (PA).
+        <div className="mt-9 flex flex-col gap-2 border-t border-imperial-900/10 pt-5 text-xs text-charcoal/55 sm:flex-row sm:items-center sm:justify-between">
+          <span>
+            © {year} ArtDente Clínica Odontológica. Atendimento com hora marcada no Guamá, Belém (PA).
+          </span>
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event('artdente-open-consent'))}
+            className="self-start py-2 font-semibold text-imperial-800 underline decoration-gold-500/60 underline-offset-4 hover:text-gold-700 sm:self-auto"
+          >
+            Preferências de cookies
+          </button>
         </div>
       </div>
     </footer>

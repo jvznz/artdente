@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { StickyWhatsAppBar } from './StickyWhatsAppBar';
+import { CookieBanner } from './CookieBanner';
 import { scrollToTop, startSmoothScroll } from '../lib/smoothScroll';
 import { startTracking, track } from '../lib/tracking';
 
@@ -36,6 +37,7 @@ export function Layout() {
       </main>
       <Footer />
       <StickyWhatsAppBar />
+      <CookieBanner />
     </div>
   );
 }

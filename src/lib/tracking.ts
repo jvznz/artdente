@@ -17,6 +17,7 @@ type DataLayerEvent = { event: string; [key: string]: unknown };
 declare global {
   interface Window {
     dataLayer?: DataLayerEvent[];
+    gtag?: (...args: unknown[]) => void;
   }
 }
 
@@ -64,4 +65,35 @@ export function startTracking() {
   if (started || typeof document === 'undefined') return;
   started = true;
   document.addEventListener('click', onClick, { capture: true });
+}
+
+const CONSENT_KEY = 'artdente-consent';
+export type ConsentChoice = 'granted' | 'denied';
+
+export function getConsent(): ConsentChoice | null {
+  try {
+    const v = localStorage.getItem(CONSENT_KEY);
+    return v === 'granted' || v === 'denied' ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Grava a escolha e avisa o GTM (Consent Mode v2). */
+export function setConsent(choice: ConsentChoice) {
+  try {
+    localStorage.setItem(CONSENT_KEY, choice);
+  } catch {
+    /* navegador bloqueou o armazenamento: vale só nesta visita */
+  }
+  const v = choice;
+  // gtag() é definido no index.html (antes do GTM), no formato que o Consent Mode exige.
+  window.gtag?.('consent', 'update', {
+    ad_storage: v,
+    ad_user_data: v,
+    ad_personalization: v,
+    analytics_storage: v,
+  });
+  track('consent_update', { consent_choice: choice });
+  window.dispatchEvent(new Event('artdente-consent-change'));
 }
