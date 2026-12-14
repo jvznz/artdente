@@ -18,6 +18,7 @@ declare global {
   interface Window {
     dataLayer?: DataLayerEvent[];
     gtag?: (...args: unknown[]) => void;
+    gtag_report_conversion?: (url?: string) => boolean;
   }
 }
 
@@ -51,6 +52,8 @@ function onClick(e: MouseEvent) {
 
   if (/^https?:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//i.test(href)) {
     track('whatsapp_click', base);
+    // Conversão do Google Ads. Sem url: o link segue normalmente (nova aba), sem mexer no redirecionamento.
+    window.gtag_report_conversion?.();
   } else if (href.startsWith('tel:')) {
     track('phone_click', base);
   } else if (href.startsWith('mailto:')) {
@@ -96,4 +99,23 @@ export function setConsent(choice: ConsentChoice) {
   });
   track('consent_update', { consent_choice: choice });
   window.dispatchEvent(new Event('artdente-consent-change'));
+}
+
+/**
+ * Conversão do Google Ads seguida de um redirecionamento (página /agendamento).
+ * Se o Google não responder (bloqueador, rede lenta), vai ao WhatsApp mesmo assim após 1 s.
+ */
+export function reportConversionThenGo(url: string) {
+  let gone = false;
+  const go = () => {
+    if (gone) return;
+    gone = true;
+    window.location.href = url;
+  };
+  window.setTimeout(go, 1000);
+  if (typeof window.gtag_report_conversion === 'function') {
+    window.gtag_report_conversion(url);
+  } else {
+    go();
+  }
 }

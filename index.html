@@ -35,6 +35,25 @@
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer','GTM-TNG4QZV8');</script>
     <!-- End Google Tag Manager -->
+
+    <!-- Event snippet for Lead - WhatsApp conversion page (Google Ads AW-18613426129).
+         Chamada pelo site em cada clique no WhatsApp (src/lib/tracking.ts). -->
+    <script>
+      function gtag_report_conversion(url) {
+        var callback = function () {
+          if (typeof(url) != 'undefined') {
+            window.location = url;
+          }
+        };
+        gtag('event', 'conversion', {
+          'send_to': 'AW-18613426129/tlFTCOKBwckdENGvyatF',
+          'value': 1.0,
+          'currency': 'BRL',
+          'event_callback': callback
+        });
+        return false;
+      }
+    </script>
     <title>ArtDente | Dentista no Guamá, Belém (PA)</title>
     <meta
       name="description"
