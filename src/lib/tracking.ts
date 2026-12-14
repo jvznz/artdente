@@ -53,9 +53,10 @@ function onClick(e: MouseEvent) {
   if (/^https?:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//i.test(href)) {
     track('whatsapp_click', base);
     // Conversão do Google Ads. Sem url: o link segue normalmente (nova aba), sem mexer no redirecionamento.
-    window.gtag_report_conversion?.();
+    fireConversion();
   } else if (href.startsWith('tel:')) {
     track('phone_click', base);
+    fireConversion(); // ligação também é lead: mesma conversão "Lead - WhatsApp" do Ads
   } else if (href.startsWith('mailto:')) {
     track('email_click', base);
   } else if (href.startsWith('/agendamento')) {
@@ -102,6 +103,24 @@ export function setConsent(choice: ConsentChoice) {
 }
 
 /**
+ * Trava anti-dobro: no máximo 1 conversão a cada 30 s por visitante.
+ * Cobre toque duplo, clicar no botão e depois no link do mesmo contato e o clique manual
+ * na página /agendamento depois do redirecionamento automático.
+ */
+const JANELA_MS = 30_000;
+let ultimaConversao = 0;
+
+/** Retorna true se a conversão foi enviada, false se foi barrada pela trava. */
+function fireConversion(url?: string): boolean {
+  const agora = Date.now();
+  if (agora - ultimaConversao < JANELA_MS) return false;
+  if (typeof window.gtag_report_conversion !== 'function') return false;
+  ultimaConversao = agora;
+  window.gtag_report_conversion(url);
+  return true;
+}
+
+/**
  * Conversão do Google Ads seguida de um redirecionamento (página /agendamento).
  * Se o Google não responder (bloqueador, rede lenta), vai ao WhatsApp mesmo assim após 1 s.
  */
@@ -113,9 +132,5 @@ export function reportConversionThenGo(url: string) {
     window.location.href = url;
   };
   window.setTimeout(go, 1000);
-  if (typeof window.gtag_report_conversion === 'function') {
-    window.gtag_report_conversion(url);
-  } else {
-    go();
-  }
+  if (!fireConversion(url)) go();
 }
