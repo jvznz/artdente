@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { CLINIC } from '../data/clinicData';
+import { InstaIcon } from './InstaIcon';
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -57,6 +58,17 @@ export function Footer() {
                   className="break-all hover:text-imperial-800 hover:underline"
                 >
                   {CLINIC.contact.email}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={CLINIC.contact.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 py-1 font-semibold text-imperial-800 hover:text-gold-700 hover:underline"
+                >
+                  <InstaIcon className="h-4 w-4 text-gold-600" />
+                  {CLINIC.contact.instagramHandle}
                 </a>
               </li>
               <li className="flex flex-wrap gap-4 pt-2 text-xs font-medium text-imperial-800/80">

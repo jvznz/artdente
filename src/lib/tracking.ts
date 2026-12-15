@@ -9,6 +9,7 @@
  *  - schedule_click     clique em botão que leva para /agendamento (ainda não é conversão)
  *  - phone_click        clique em link tel:
  *  - email_click        clique em link mailto:
+ *  - instagram_click    clique no link do Instagram (não é conversão)
  *  - spa_page_view      troca de página dentro do site (a primeira carga o GTM já cobre)
  */
 
@@ -59,6 +60,8 @@ function onClick(e: MouseEvent) {
     fireConversion(); // ligação também é lead: mesma conversão "Lead - WhatsApp" do Ads
   } else if (href.startsWith('mailto:')) {
     track('email_click', base);
+  } else if (/^https?:\/\/(www\.)?instagram\.com\//i.test(href)) {
+    track('instagram_click', base);
   } else if (href.startsWith('/agendamento')) {
     track('schedule_click', base);
   }

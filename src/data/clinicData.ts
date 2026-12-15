@@ -11,6 +11,8 @@ export const CLINIC = {
     phoneDisplay: '(91) 98532-8181',
     whatsappNumber: '5591985328181',
     email: 'artdenteodontologia@hotmail.com',
+    instagramHandle: '@artdentebelem',
+    instagramUrl: 'https://www.instagram.com/artdentebelem/',
   },
   address: {
     street: 'Av. José Bonifácio, 2095',
@@ -284,6 +286,7 @@ export const TEAM: DentistProfile[] = [
     role: 'Cirurgiã-Dentista',
     cro: 'CRO-PA 14815',
     specialties: ['Clínica Geral', 'Restaurações', 'Clareamento', 'Prótese'],
+    photo: '/images/equipe/dra-juliany.jpg',
   },
   {
     id: 'dra-vitoria',
@@ -292,6 +295,7 @@ export const TEAM: DentistProfile[] = [
     role: 'Cirurgiã-Dentista',
     cro: 'CRO-PA 14782',
     specialties: ['Clínica Geral', 'Endodontia (Canal)', 'Cirurgia Oral'],
+    photo: '/images/equipe/dra-vitoria.jpg',
   },
   {
     id: 'dr-lucas',
@@ -300,6 +304,7 @@ export const TEAM: DentistProfile[] = [
     role: 'Cirurgião-Dentista',
     cro: 'CRO-PA 14507',
     specialties: ['Clínica Geral', 'Limpeza', 'Restaurações'],
+    photo: '/images/equipe/dr-lucas.jpg',
   },
   {
     id: 'dra-anarita',

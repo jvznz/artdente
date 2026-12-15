@@ -5,6 +5,7 @@ import { CLINIC, TEAM, buildWhatsAppUrl } from '../data/clinicData';
 import { SCHEDULE, belemNow, fmtHour, getOpenStatus } from '../lib/clinicHours';
 import { useReveal } from '../lib/useReveal';
 import { WhatsIcon } from '../components/WhatsIcon';
+import { InstaIcon } from '../components/InstaIcon';
 import { Illu, ToothMark, TOOTH, type IlluKind } from '../components/DentalArt';
 
 /* Conteúdo original do site (textos do desenvolvedor), sem alteração. */
@@ -851,7 +852,7 @@ function PorQue() {
               className="rise w-[16.5rem] shrink-0 snap-center md:w-auto"
               style={{ ['--d' as string]: `${120 + i * 90}ms` }}
             >
-              <Jaleco nome={d.name} cargo={d.role} cro={d.cro} especialidades={d.specialties} />
+              <Jaleco nome={d.name} cargo={d.role} cro={d.cro} especialidades={d.specialties} foto={d.photo} />
             </li>
           ))}
         </ul>
@@ -862,9 +863,20 @@ function PorQue() {
 
 
 /** O peito do jaleco com o nome bordado: é assim que o dentista se identifica no consultório. */
-function Jaleco({ nome, cargo, cro, especialidades }: { nome: string; cargo: string; cro: string; especialidades: string[] }) {
+function Jaleco({ nome, cargo, cro, especialidades, foto }: { nome: string; cargo: string; cro: string; especialidades: string[]; foto?: string }) {
   return (
     <article className="group overflow-hidden rounded-[8px] bg-white shadow-[0_1px_0_rgba(20,56,38,0.08),0_22px_40px_-30px_rgba(5,17,11,0.55)] transition-transform duration-300 [transition-timing-function:var(--ease-out)] [@media(hover:hover)]:hover:-translate-y-1">
+      {foto ? (
+        <div className="relative h-[15.5rem] overflow-hidden bg-linen">
+          <img src={foto} alt={nome} loading="lazy" decoding="async" className="h-full w-full object-cover object-top transition-transform duration-700 [transition-timing-function:var(--ease-out)] group-hover:scale-[1.03]" />
+          <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-imperial-900/95 via-imperial-900/70 to-transparent" />
+          <div className="absolute inset-x-4 bottom-3.5 text-alabaster">
+            <p className="font-serif text-[1.2rem] leading-[1.1]">{nome}</p>
+            <p className="mt-1 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-gold-300">{cargo}</p>
+            <p className="text-[12.5px] font-semibold tabular-nums text-alabaster/80">{cro}</p>
+          </div>
+        </div>
+      ) : (
       <div className="jaleco relative h-[15.5rem]">
         {/* gola em V com o pijama cirúrgico verde por baixo */}
         <svg viewBox="0 0 240 110" preserveAspectRatio="xMidYMin slice" aria-hidden="true" className="absolute inset-x-0 top-0 h-[6.5rem] w-full">
@@ -888,6 +900,7 @@ function Jaleco({ nome, cargo, cro, especialidades }: { nome: string; cargo: str
         <span aria-hidden="true" className="absolute bottom-0 left-5 h-12 w-16 rounded-t-[3px] border border-b-0 border-dashed border-[#cfd3cb]" />
         <span aria-hidden="true" className="absolute bottom-7 left-[2.6rem] h-9 w-[5px] rounded-full bg-[linear-gradient(180deg,#d9c28f,#8e6d30)] shadow-[1px_1px_0_rgba(5,17,11,0.15)] transition-transform duration-500 [transition-timing-function:var(--ease-out)] group-hover:-translate-y-1" />
       </div>
+      )}
       <p className="border-t border-imperial-900/10 bg-alabaster px-5 py-3.5 text-[14px] leading-snug text-charcoal/70">
         {especialidades.join(', ')}
       </p>
@@ -1034,6 +1047,10 @@ function ComoChegar() {
                 <a href={`tel:+${CLINIC.contact.whatsappNumber}`} className="inline-flex items-center gap-1.5 py-2 hover:text-gold-700">
                   <Phone className="h-4 w-4 text-gold-600" />
                   {CLINIC.contact.phoneDisplay}
+                </a>
+                <a href={CLINIC.contact.instagramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 py-2 hover:text-gold-700">
+                  <InstaIcon className="h-4 w-4 text-gold-600" />
+                  {CLINIC.contact.instagramHandle}
                 </a>
               </div>
             </div>

@@ -4,6 +4,7 @@ import { Mail, MapPin, Navigation, Phone, RotateCw } from 'lucide-react';
 import { CLINIC, buildWhatsAppUrl } from '../data/clinicData';
 import { useReveal } from '../lib/useReveal';
 import { WhatsIcon } from '../components/WhatsIcon';
+import { InstaIcon } from '../components/InstaIcon';
 import { FachadaDesenhada, ReguaHorario } from './HomePage';
 
 /* Textos originais do site; aqui muda só o visual. */
@@ -139,6 +140,17 @@ export function ContactPage() {
                   <span className="min-w-0 leading-tight">
                     <span className="block text-[12px] font-semibold uppercase tracking-[0.14em] text-gold-700">E-mail</span>
                     <span className="mt-1 block break-all text-[15px] font-semibold text-imperial-800">{CLINIC.contact.email}</span>
+                  </span>
+                </a>
+              </li>
+              <li className="rise" style={{ ['--d' as string]: '140ms' }}>
+                <a href={CLINIC.contact.instagramUrl} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4 rounded-[14px] bg-white p-3 pr-4 shadow-[0_1px_0_rgba(20,56,38,0.08)]">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-linen text-imperial-700 transition-colors duration-300 group-hover:bg-imperial-700 group-hover:text-gold-400">
+                    <InstaIcon className="h-5 w-5" />
+                  </span>
+                  <span className="min-w-0 leading-tight">
+                    <span className="block text-[12px] font-semibold uppercase tracking-[0.14em] text-gold-700">Instagram</span>
+                    <span className="mt-1 block text-[16px] font-semibold text-imperial-800">{CLINIC.contact.instagramHandle}</span>
                   </span>
                 </a>
               </li>

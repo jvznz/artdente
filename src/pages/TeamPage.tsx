@@ -168,7 +168,7 @@ function JalecoGrande({ nome, cro, foto }: { nome: string; cro: string; foto?: s
   if (foto) {
     return (
       <figure className="marquise relative overflow-hidden">
-        <img src={foto} alt={nome} loading="lazy" className="aspect-[4/3.3] w-full object-cover" />
+        <img src={foto} alt={nome} loading="lazy" decoding="async" className="aspect-[4/4.6] w-full object-cover object-top" />
       </figure>
     );
   }
